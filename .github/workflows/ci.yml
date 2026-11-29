@@ -27,6 +27,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: make shellcheck
 
+  actionlint:
+    # The workflows themselves, in actionlint's image.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: make actionlint
+
   attribution:
     # No commit credits an AI assistant (AGENTS.md).  The commit-msg
     # hook's check, over the whole history, for a clone without the hook.

@@ -1,9 +1,9 @@
-# CI calls the shared rust-ci.yml and runs shellcheck; "make ci" runs the
-# same checks locally.
+# CI calls the shared rust-ci.yml and runs shellcheck and actionlint;
+# "make ci" runs the same checks locally.
 
 CARGO ?= cargo
 
-.PHONY: all build hooks ci fmt fmt-check clippy test shellcheck web-deps test-web screenshots
+.PHONY: all build hooks ci fmt fmt-check clippy test shellcheck actionlint web-deps test-web screenshots
 
 all: build
 
@@ -15,7 +15,7 @@ build:
 hooks:
 	git config core.hooksPath .githooks
 
-ci: fmt-check clippy test shellcheck
+ci: fmt-check clippy test shellcheck actionlint
 
 fmt:
 	$(CARGO) fmt --all
@@ -34,6 +34,13 @@ SHELL_SCRIPTS := .githooks/commit-msg packaging/debian/postinst \
 
 shellcheck:
 	shellcheck $(SHELL_SCRIPTS)
+
+# The workflows, in actionlint's image, which carries its own shellcheck
+# for their run: steps.  Pinned by digest, like the workflows' actions.
+ACTIONLINT_IMAGE := rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+actionlint:
+	docker run --rm -v "$(CURDIR):/repo" -w /repo $(ACTIONLINT_IMAGE) -no-color
 
 WEB_TESTS := crates/chronymon-web/tests/browser
 

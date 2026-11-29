@@ -125,6 +125,8 @@ open work.
 
 ## GitHub
 
+- Lint the workflows with actionlint (`make actionlint`, part of
+  `make ci`).
 - Link an HTML file in the repo from Markdown through
   `https://htmlpreview.github.io/?` followed by its GitHub URL, so it
   renders:
