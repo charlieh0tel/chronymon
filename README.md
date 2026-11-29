@@ -90,7 +90,7 @@ environment.
     cargo run -p chronymon-web -- --database /tmp/demo.sqlite
 
     make hooks        # once per clone
-    make ci           # fmt, clippy, tests
+    make ci           # fmt, clippy, tests, shellcheck
     make test-web     # browser tests
     make screenshots  # docs/images
 
