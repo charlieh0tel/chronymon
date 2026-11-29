@@ -114,6 +114,15 @@ open work.
 - When adding dependencies, use `cargo add` to ensure we install the
   latest version of dependencies.
 
+## Shell
+
+- Use Google shell style
+  (<https://google.github.io/styleguide/shellguide.html>).  The Debian
+  maintainer scripts and the git hook stay `/bin/sh`, as Debian and
+  git run them.
+- Run shellcheck (`make shellcheck`, part of `make ci`).  Ask before
+  muting a warning; sometimes an exception is warranted.
+
 ## GitHub
 
 - Link an HTML file in the repo from Markdown through

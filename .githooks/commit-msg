@@ -5,7 +5,10 @@
 # Lines starting with # are the editor's comments, not the message.
 # A trailer line, an address, or the footer, rather than any mention of
 # them, so a message may describe this check.
-if grep -v '^#' "$1" | grep -qiE '^[[:space:]]*(co-authored-by|claude-session):|@anthropic\.com|claude\.ai/code|generated with \[claude'; then
-    echo "commit refused: the message credits an AI assistant, which this project's commits never do (AGENTS.md)" >&2
-    exit 1
+pattern='^[[:space:]]*(co-authored-by|claude-session):'
+pattern="${pattern}|@anthropic\\.com|claude\\.ai/code|generated with \\[claude"
+if grep -v '^#' "$1" | grep -qiE "${pattern}"; then
+  echo "commit refused: the message credits an AI assistant," \
+    "which this project's commits never do (AGENTS.md)" >&2
+  exit 1
 fi

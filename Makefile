@@ -1,8 +1,9 @@
-# CI calls the shared rust-ci.yml; "make ci" runs the same checks locally.
+# CI calls the shared rust-ci.yml and runs shellcheck; "make ci" runs the
+# same checks locally.
 
 CARGO ?= cargo
 
-.PHONY: all build hooks ci fmt fmt-check clippy test web-deps test-web screenshots
+.PHONY: all build hooks ci fmt fmt-check clippy test shellcheck web-deps test-web screenshots
 
 all: build
 
@@ -14,7 +15,7 @@ build:
 hooks:
 	git config core.hooksPath .githooks
 
-ci: fmt-check clippy test
+ci: fmt-check clippy test shellcheck
 
 fmt:
 	$(CARGO) fmt --all
@@ -27,6 +28,12 @@ clippy:
 
 test:
 	$(CARGO) test --workspace
+
+SHELL_SCRIPTS := .githooks/commit-msg packaging/debian/postinst \
+	packaging/debian/postrm tools/capture-fixtures tools/with-web
+
+shellcheck:
+	shellcheck $(SHELL_SCRIPTS)
 
 WEB_TESTS := crates/chronymon-web/tests/browser
 
