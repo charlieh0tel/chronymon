@@ -301,10 +301,9 @@ pub fn parse(kind: LogKind, line: &str) -> Result<Option<Line>, ParseError> {
 /// database's timestamps hold, which would fail the whole file.
 fn time(date: &str, time: &str) -> Option<Timestamp> {
     let civil: DateTime = format!("{date}T{time}").parse().ok()?;
-    civil
-        .to_zoned(TimeZone::UTC)
+    TimeZone::UTC
+        .to_timestamp(civil)
         .ok()
-        .map(|zoned| zoned.timestamp())
         .filter(|at| to_stored(*at).is_ok())
 }
 

@@ -10,7 +10,7 @@ repository.workspace = true
 
 [dependencies]
 chronymon = { version = "1.5.1", path = "../chronymon" }
-jiff = "0.2.38"
+jiff = "1"
 thiserror = "2.0.21"
 
 [lints]
