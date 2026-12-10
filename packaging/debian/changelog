@@ -1,3 +1,17 @@
+chronymon (1.5.1-1) unstable; urgency=medium
+
+  * The Refclocks page opens quickly on a large database: it named its
+    refclocks by counting every row (7.3 s on apu-0, 6.3 M rows) on
+    every load, and now finds them by index seeks.
+  * Each refclock's and receiver's row count in range is back on its
+    line, for a range of up to a day; past that it is left off.
+  * A read running past 300 ms is shown: the reload button pulses
+    (steady under reduced motion) and the pointer is the progress
+    cursor.
+  * serde_json 1.0.157, for RUSTSEC-2026-0649 and RUSTSEC-2026-0650.
+
+ -- Christopher Hoover <ch@murgatroid.com>  Thu, 10 Dec 2026 11:33:12 -0800
+
 chronymon (1.5.0-1) unstable; urgency=medium
 
   * chronymond commits what it writes every 30 s, not every poll
