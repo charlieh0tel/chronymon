@@ -26,7 +26,7 @@ thiserror = "2.0.21"
 workspace = true
 
 [dev-dependencies]
-rusqlite = { version = "0.41.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 
 # One package carries both programs, built from one workspace build by
 # deb-workflows' rust-build-deb (packages: chronymond).
