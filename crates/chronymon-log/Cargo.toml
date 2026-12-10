@@ -12,7 +12,7 @@ repository.workspace = true
 chronymon = { version = "1.5.1", path = "../chronymon" }
 chronymon-control = { version = "1.5.1", path = "../chronymon-control" }
 jiff = "0.2.38"
-rusqlite = { version = "0.41.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 thiserror = "2.0.21"
 
 [lints]
